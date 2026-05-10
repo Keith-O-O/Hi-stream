@@ -11,6 +11,7 @@ import {
   getGetRecommendationsQueryKey,
   getGetProgressQueryKey,
 } from "@workspace/api-client-react";
+import { useRecentlyViewed } from "@/hooks/use-recently-viewed";
 import type { Content } from "@workspace/api-client-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLocation } from "wouter";
@@ -154,6 +155,7 @@ function ContentRow({ title, items, progressMap, watchlistIds, profileId }: {
 export default function Home() {
   const { activeProfileId } = useAuth();
   const [, setLocation] = useLocation();
+  const { recentContent } = useRecentlyViewed();
 
   const { data: featured, isLoading: featuredLoading } = useGetFeaturedContent();
   const { data: trending } = useGetTrendingContent();
@@ -255,6 +257,14 @@ export default function Home() {
             title="Continue Watching"
             items={continueWatching}
             progressMap={progressMap}
+            watchlistIds={watchlistIds}
+            profileId={activeProfileId}
+          />
+        )}
+        {recentContent.length > 0 && (
+          <ContentRow
+            title="Recently Viewed"
+            items={recentContent}
             watchlistIds={watchlistIds}
             profileId={activeProfileId}
           />

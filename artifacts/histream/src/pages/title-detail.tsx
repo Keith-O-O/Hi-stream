@@ -11,11 +11,13 @@ import {
 } from "@workspace/api-client-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Play, Plus, Check, Clock, Tv, Film, ChevronLeft, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import type { Content } from "@workspace/api-client-react";
+import { useRecentlyViewed } from "@/hooks/use-recently-viewed";
 
 function SimilarCard({ item }: { item: Content }) {
   const [, setLocation] = useLocation();
@@ -47,12 +49,21 @@ export default function TitleDetail() {
   const { activeProfileId } = useAuth();
   const queryClient = useQueryClient();
 
+  const { push: pushRecentlyViewed } = useRecentlyViewed();
+
   const { data: content, isLoading } = useGetContent(id, { query: { queryKey: getGetContentQueryKey(id), enabled: !!id } });
   const { data: watchlist } = useGetWatchlist(
     { profileId: activeProfileId ?? 0 },
     { query: { queryKey: getGetWatchlistQueryKey({ profileId: activeProfileId ?? 0 }), enabled: !!activeProfileId } }
   );
   const { data: progress } = useFetchContentProgress(id, { query: { queryKey: getFetchContentProgressQueryKey(id), enabled: !!id } });
+
+  useEffect(() => {
+    if (content) {
+      const { similarContent: _omit, ...contentBase } = content as typeof content & { similarContent?: unknown };
+      pushRecentlyViewed(contentBase as Content);
+    }
+  }, [content?.id]);
 
   const addMutation = useAddToWatchlist();
   const removeMutation = useDeleteWatchlistItem();

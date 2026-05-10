@@ -8,6 +8,8 @@ import {
   useAddToWatchlist,
   useDeleteWatchlistItem,
   getGetWatchlistQueryKey,
+  getGetRecommendationsQueryKey,
+  getGetProgressQueryKey,
 } from "@workspace/api-client-react";
 import type { Content } from "@workspace/api-client-react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -157,15 +159,15 @@ export default function Home() {
   const { data: trending } = useGetTrendingContent();
   const { data: recommendations } = useGetRecommendations(
     activeProfileId ? { profileId: activeProfileId } : undefined,
-    { query: { enabled: !!activeProfileId } }
+    { query: { queryKey: getGetRecommendationsQueryKey(activeProfileId ? { profileId: activeProfileId } : undefined), enabled: !!activeProfileId } }
   );
   const { data: progressData } = useGetProgress(
     { profileId: activeProfileId ?? 0 },
-    { query: { enabled: !!activeProfileId } }
+    { query: { queryKey: getGetProgressQueryKey({ profileId: activeProfileId ?? 0 }), enabled: !!activeProfileId } }
   );
   const { data: watchlist } = useGetWatchlist(
     { profileId: activeProfileId ?? 0 },
-    { query: { enabled: !!activeProfileId } }
+    { query: { queryKey: getGetWatchlistQueryKey({ profileId: activeProfileId ?? 0 }), enabled: !!activeProfileId } }
   );
   const { data: actionContent } = useListContent({ genre: "Action", limit: 15 });
   const { data: dramaContent } = useListContent({ genre: "Drama", limit: 15 });

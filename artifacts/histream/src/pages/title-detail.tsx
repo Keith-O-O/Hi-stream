@@ -5,6 +5,8 @@ import {
   useDeleteWatchlistItem,
   useGetWatchlist,
   getGetWatchlistQueryKey,
+  getGetContentQueryKey,
+  getFetchContentProgressQueryKey,
   useFetchContentProgress,
 } from "@workspace/api-client-react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -45,12 +47,12 @@ export default function TitleDetail() {
   const { activeProfileId } = useAuth();
   const queryClient = useQueryClient();
 
-  const { data: content, isLoading } = useGetContent(id, { query: { enabled: !!id } });
+  const { data: content, isLoading } = useGetContent(id, { query: { queryKey: getGetContentQueryKey(id), enabled: !!id } });
   const { data: watchlist } = useGetWatchlist(
     { profileId: activeProfileId ?? 0 },
-    { query: { enabled: !!activeProfileId } }
+    { query: { queryKey: getGetWatchlistQueryKey({ profileId: activeProfileId ?? 0 }), enabled: !!activeProfileId } }
   );
-  const { data: progress } = useFetchContentProgress(id, { query: { enabled: !!id } });
+  const { data: progress } = useFetchContentProgress(id, { query: { queryKey: getFetchContentProgressQueryKey(id), enabled: !!id } });
 
   const addMutation = useAddToWatchlist();
   const removeMutation = useDeleteWatchlistItem();

@@ -23,8 +23,8 @@ export default function Watch() {
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const progressSaveTimer = useRef<NodeJS.Timeout>();
-  const hideControlsTimer = useRef<NodeJS.Timeout>();
+  const progressSaveTimer = useRef<NodeJS.Timeout | undefined>(undefined);
+  const hideControlsTimer = useRef<NodeJS.Timeout | undefined>(undefined);
 
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);

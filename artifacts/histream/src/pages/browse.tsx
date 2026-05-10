@@ -27,7 +27,7 @@ export default function Browse() {
   });
   const { data: watchlist } = useGetWatchlist(
     { profileId: activeProfileId ?? 0 },
-    { query: { enabled: !!activeProfileId } }
+    { query: { queryKey: getGetWatchlistQueryKey({ profileId: activeProfileId ?? 0 }), enabled: !!activeProfileId } }
   );
 
   const watchlistIds = new Set(watchlist?.map((w) => w.contentId) ?? []);

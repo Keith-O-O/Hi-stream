@@ -133,6 +133,25 @@ router.get("/content/:id", optionalAuthenticate, async (req, res): Promise<void>
   res.json({ ...enriched, similarContent: enrichedSimilar });
 });
 
+router.put("/content/:id", authenticate, async (req, res): Promise<void> => {
+  const rawId = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+  const id = parseInt(rawId, 10);
+  if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+  const { videoUrl, title, description, thumbnailUrl, backdropUrl, isFeatured } = req.body;
+  const updates: Record<string, unknown> = {};
+  if (videoUrl !== undefined) updates.videoUrl = videoUrl;
+  if (title !== undefined) updates.title = title;
+  if (description !== undefined) updates.description = description;
+  if (thumbnailUrl !== undefined) updates.thumbnailUrl = thumbnailUrl;
+  if (backdropUrl !== undefined) updates.backdropUrl = backdropUrl;
+  if (isFeatured !== undefined) updates.isFeatured = isFeatured;
+  if (Object.keys(updates).length === 0) { res.status(400).json({ error: "No fields to update" }); return; }
+  const [updated] = await db.update(contentTable).set(updates).where(eq(contentTable.id, id)).returning();
+  if (!updated) { res.status(404).json({ error: "Content not found" }); return; }
+  const [enriched] = await enrichContent([updated]);
+  res.json(enriched);
+});
+
 router.get("/genres", async (_req, res): Promise<void> => {
   const genres = await db.select().from(genresTable).orderBy(genresTable.name);
   res.json(genres);

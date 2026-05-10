@@ -88,7 +88,7 @@ export default function TitleDetail() {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/50 to-transparent" />
         <button
-          onClick={() => history.back()}
+          onClick={() => window.history.back()}
           className="absolute top-20 left-4 md:left-8 flex items-center gap-1 text-white/80 hover:text-white text-sm transition-colors"
           data-testid="button-back"
         >

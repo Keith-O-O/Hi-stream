@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/contexts/AuthContext";
-import { Search, Bell, User, LogOut, UserCircle, Settings } from "lucide-react";
+import { Search, Bell, User, LogOut, UserCircle, Settings, Film } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -74,6 +74,10 @@ export function Navbar() {
                 <DropdownMenuItem onClick={() => setLocation("/account")} className="cursor-pointer">
                   <Settings className="mr-2 h-4 w-4" />
                   <span>Account</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setLocation("/manage")} className="cursor-pointer">
+                  <Film className="mr-2 h-4 w-4" />
+                  <span>Manage Videos</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-destructive focus:text-destructive">

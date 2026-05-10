@@ -181,7 +181,7 @@ export default function Watch() {
             <div className="flex items-center gap-4 px-6 pt-6 pb-2 bg-gradient-to-b from-black/80 to-transparent">
               <button
                 data-testid="button-back-watch"
-                onClick={() => { saveProgress(); setLocation(`/title/${id}`); }}
+                onClick={() => { saveProgress(); window.history.back(); }}
                 className="flex items-center gap-2 text-white/80 hover:text-white text-sm transition-colors"
               >
                 <ChevronLeft className="h-5 w-5" />

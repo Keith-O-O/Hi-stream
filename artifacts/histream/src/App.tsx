@@ -14,6 +14,7 @@ import ProfileSelector from "@/pages/profile-selector";
 import Account from "@/pages/account";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
+import Manage from "@/pages/manage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -34,6 +35,7 @@ function Router() {
         <Route path="/title/:id" component={TitleDetail} />
         <Route path="/profile" component={ProfileSelector} />
         <Route path="/account" component={Account} />
+        <Route path="/manage" component={Manage} />
         <Route path="/login" component={Login} />
         <Route path="/register" component={Register} />
         <Route component={NotFound} />

@@ -231,7 +231,7 @@ export default function Watch() {
                     onClick={(e) => e.stopPropagation()}
                     className="w-full h-1 rounded-full appearance-none cursor-pointer bg-white/30 accent-primary"
                     style={{
-                      background: `linear-gradient(to right, hsl(354 86% 45%) ${(currentTime / (duration || 1)) * 100}%, rgba(255,255,255,0.3) 0%)`,
+                      background: `linear-gradient(to right, hsl(270 72% 60%) ${(currentTime / (duration || 1)) * 100}%, rgba(255,255,255,0.3) 0%)`,
                     }}
                   />
                 </div>

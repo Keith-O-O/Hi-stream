@@ -54,6 +54,8 @@ A fully-featured Netflix-style Video-on-Demand web app with JWT auth, multiple u
 
 - Dark cinematic theme: near-black background (#0a0a0a), crimson primary (`hsl(354 86% 45%)`)
 - Netflix-style layout: horizontal scrolling content rows on home, grid on browse
+- Edits code locally in VSCode on Windows, pushes to GitHub, uses Replit only for testing/fixing
+- For Replit preview to work, use the `artifacts/histream: web` workflow (port 18628), NOT the `HiStream Frontend` workflow (port 3000)
 
 ## Gotchas
 

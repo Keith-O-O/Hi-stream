@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "fMO9weppq9P9O7s4oxuEK"
+uri = "file://manual.txt"
+type = "text"
+title = "HiStream Manual"

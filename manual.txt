@@ -1,0 +1,388 @@
+================================================================================
+  HISTREAM — USER & OPERATOR MANUAL
+================================================================================
+
+HiStream is a Netflix-style Video-on-Demand web application.
+This manual covers everything you need to know to use and operate it.
+
+--------------------------------------------------------------------------------
+  TABLE OF CONTENTS
+--------------------------------------------------------------------------------
+
+  1. Getting Started
+  2. Creating an Account
+  3. Profiles
+  4. Home Page
+  5. Browsing & Searching
+  6. Watching Content
+  7. Watchlist
+  8. Continue Watching
+  9. Subscriptions
+ 10. Account Settings
+ 11. Managing Videos (Operator)
+ 12. Adding New Content (Operator)
+ 13. Subscription Tiers Explained
+ 14. Running Locally
+ 15. Troubleshooting
+
+================================================================================
+  1. GETTING STARTED
+================================================================================
+
+Open HiStream in your browser. You will be taken to the Sign In page.
+
+If you do not have an account yet, click "Create account" to register.
+Once signed in, you will be prompted to select or create a profile before
+accessing any content.
+
+================================================================================
+  2. CREATING AN ACCOUNT
+================================================================================
+
+Fields required on the Register page:
+  - Name       : Your display name
+  - Email      : Used to log in (must be unique)
+  - Password   : Minimum 6 characters
+
+After registering you are automatically signed in. A default profile named
+after your account is created for you. You can add up to 5 profiles total.
+
+Logging back in: go to /login and enter your email and password.
+Your session is stored locally in the browser and persists across page reloads.
+Clicking "Sign out" from the user menu clears the session.
+
+================================================================================
+  3. PROFILES
+================================================================================
+
+Profiles let multiple people share one account with separate watchlists,
+watch history, and recommendations.
+
+  Creating a profile
+  ------------------
+  - Go to the Profile Selector screen (click your avatar → Switch Profile,
+    or you are taken there automatically after login).
+  - Click the "+" tile to add a new profile.
+  - Enter a name and pick a colour theme. Mark as "Kids" to restrict
+    content to family-friendly titles (free tier content only).
+
+  Switching profiles
+  ------------------
+  Click your avatar in the top-right navbar → "Switch Profile".
+
+  Deleting a profile
+  ------------------
+  On the Account page, open the Profiles section and click the trash icon
+  next to the profile you want to remove. The default profile cannot be
+  deleted while it is the only one.
+
+  Limits
+  ------
+  Up to 5 profiles per account. Each profile stores its own:
+    - Watchlist
+    - Watch progress (continue-watching positions)
+    - Recommendations
+
+================================================================================
+  4. HOME PAGE
+================================================================================
+
+The Home page is divided into rows:
+
+  Featured Hero   — A large banner for one highlighted title. Click the
+                    play or "More Info" button to act on it.
+
+  Trending Now    — Top 10 most-popular titles in the catalog.
+
+  Continue Watching — Titles you have started but not finished. Shows
+                    a progress bar with how far through you are. Only
+                    appears when there is something to resume.
+
+  My Watchlist    — Titles you have added with the bookmark button.
+                    Only appears when your watchlist is non-empty.
+
+  Recommendations — Personalised suggestions based on your viewing.
+
+  Genre rows      — One row per genre (Action, Drama, etc.) showing
+                    titles that belong to that genre.
+
+Hover or tap a title card to see a quick summary. Click it to open the
+Title Detail page.
+
+================================================================================
+  5. BROWSING & SEARCHING
+================================================================================
+
+Click "Browse" in the navbar or the search icon (magnifying glass) to open
+the Browse page.
+
+  Search        — Type in the search box; results filter in real time.
+  Genre filter  — Pick a genre from the dropdown to show only those titles.
+  Type filter   — Choose Movies or Series to narrow by content type.
+  Clear         — Remove all filters to return to the full catalog.
+
+Results appear in a responsive grid. Click any card to open the title.
+
+================================================================================
+  6. WATCHING CONTENT
+================================================================================
+
+From the Title Detail page, click the large "Play" button (or "Resume" if
+you have already started). This opens the full-screen video player.
+
+  Player controls
+  ---------------
+  Move your mouse / tap the screen to reveal controls.
+
+  [ Back ]              Return to the previous page
+  [ Title ]             Shown in the top bar
+  [ ▶ / ⏸ ]            Play / Pause  (or press Space)
+  [ ⟵ 10s / 10s ⟶ ]   Skip backward / forward 10 seconds
+  [ ───●─── ]           Seek bar — click or drag to jump to any position
+  [ 0:00 / 1:23:45 ]    Current position / total duration
+  [ 🔊 ]                Volume — click to mute/unmute, drag to adjust
+  [ 1x ]                Playback speed — cycles 0.5×, 0.75×, 1×, 1.25×, 1.5×, 2×
+  [ ⛶ ]                Fullscreen toggle  (or press F)
+  [ Skip Intro ]        Appears during the first 90 seconds; skips ahead 90s
+
+  Progress auto-save
+  ------------------
+  Your position is saved to the server every 10 seconds automatically.
+  When you leave and return, playback resumes from where you left off.
+  Progress is also saved immediately when you click the Back button.
+
+  Content access
+  --------------
+  Some titles require a Basic or Premium subscription. If a title is locked
+  you will see a message on the Title Detail page. Upgrade via Account →
+  Subscription to unlock it.
+
+================================================================================
+  7. WATCHLIST
+================================================================================
+
+On any Title Detail page, click the bookmark icon (☆ / ★) to add or remove
+a title from your watchlist. The watchlist is per-profile.
+
+Your watchlist appears as a row on the Home page and is also visible on
+the Account page.
+
+================================================================================
+  8. CONTINUE WATCHING
+================================================================================
+
+Any title you watch for more than a few seconds is tracked automatically.
+The "Continue Watching" row on the Home page shows these titles sorted by
+most recently watched, with a red progress bar indicating how much you have
+seen.
+
+Click a card in this row to jump straight to the player at the saved position.
+
+Progress is deleted automatically if you reach the end of a video.
+
+================================================================================
+  9. SUBSCRIPTIONS
+================================================================================
+
+HiStream has three subscription tiers. See section 13 for a full comparison.
+
+  Upgrading / downgrading
+  -----------------------
+  Account → Subscription → click the plan you want → Confirm.
+  Changes take effect immediately. No payment is processed in this demo.
+
+  Content access by tier
+  ----------------------
+  Free     — Labelled titles only; limited catalog
+  Basic    — All Free content plus Basic-tier titles
+  Premium  — Full catalog including all Premium titles
+
+================================================================================
+  10. ACCOUNT SETTINGS
+================================================================================
+
+Access via your avatar (top-right) → Account, or navigate to /account.
+
+  Subscription tab  — View your current plan, see a feature comparison,
+                      and switch tiers.
+
+  Profiles tab      — Create, rename, or delete profiles. Set or change
+                      the avatar colour and Kids mode.
+
+  Catalog Stats     — A quick overview of how many movies, series, and
+                      genres are in the library.
+
+================================================================================
+  11. MANAGING VIDEOS (OPERATOR)
+================================================================================
+
+By default the catalog contains sample titles without real video files.
+To make videos actually play, you must point each title at a real video URL.
+
+  How to access
+  -------------
+  Sign in → click your avatar (top-right) → "Manage Videos"
+  Or navigate directly to /manage.
+
+  How to add a video URL
+  ----------------------
+  1. Find the title in the list.
+  2. Paste a direct, publicly accessible video URL into the URL field.
+     Supported formats:
+       - Direct MP4 link   e.g.  https://cdn.example.com/movie.mp4
+       - HLS stream        e.g.  https://cdn.example.com/stream.m3u8
+       - Any URL a browser's native <video> element can play
+  3. Click "Save" (or press Enter). A green tick confirms success.
+  4. Open the title and press Play — it will now stream from that URL.
+
+  Where to host video files
+  -------------------------
+  Option A — Object storage (recommended for production)
+    Upload MP4 files to Amazon S3, Cloudflare R2, or Bunny.net.
+    Set the bucket/object to public read. Copy the HTTPS URL.
+
+  Option B — Video platform CDNs
+    Mux, Cloudflare Stream, or Bunny Stream can transcode and host videos
+    and provide HLS URLs that work directly in the player.
+
+  Option C — Quick testing
+    Any publicly accessible MP4 link works, including files hosted on
+    GitHub Releases or a public Dropbox/Google Drive share link
+    (use the direct download URL, not the share page URL).
+
+  The video URL is stored in the database. Updating it takes effect
+  immediately for all users without restarting anything.
+
+================================================================================
+  12. ADDING NEW CONTENT (OPERATOR)
+================================================================================
+
+New movies or series must be inserted via the database or a direct API call.
+There is no graphical content-creation UI at this time.
+
+  Via the database (simplest)
+  ---------------------------
+  Connect to your PostgreSQL database and run:
+
+    INSERT INTO content (
+      title, description, type, release_year, duration_minutes,
+      thumbnail_url, backdrop_url, video_url,
+      required_tier, rating, popularity, is_featured
+    ) VALUES (
+      'My Movie', 'A great film.', 'movie', 2024, 120,
+      'https://example.com/thumb.jpg',
+      'https://example.com/backdrop.jpg',
+      'https://example.com/video.mp4',
+      'free', 8.5, 100, false
+    );
+
+  Values for type          : 'movie' or 'series'
+  Values for required_tier : 'free', 'basic', or 'premium'
+
+  To tag genres, first get the genre id from the genres table, then:
+
+    INSERT INTO content_genres (content_id, genre_id) VALUES (<content_id>, <genre_id>);
+
+  To set cast/director metadata:
+
+    INSERT INTO content_cast (content_id, person_name, role, is_director)
+    VALUES (<content_id>, 'Jane Smith', 'Director', true);
+
+  Via the API
+  -----------
+  The PUT endpoint can update an existing content record:
+
+    PUT /api/content/:id
+    Authorization: Bearer <your_jwt_token>
+    Content-Type: application/json
+
+    {
+      "videoUrl": "https://...",
+      "title": "New Title",
+      "description": "...",
+      "thumbnailUrl": "https://...",
+      "backdropUrl": "https://...",
+      "isFeatured": true
+    }
+
+  All fields are optional; only the ones you send are updated.
+
+================================================================================
+  13. SUBSCRIPTION TIERS EXPLAINED
+================================================================================
+
+  Feature                          Free    Basic   Premium
+  ─────────────────────────────────────────────────────────
+  Access to Free content            Yes     Yes     Yes
+  Access to Basic content           No      Yes     Yes
+  Access to Premium content         No      No      Yes
+  Watchlist                         Yes     Yes     Yes
+  Continue Watching                 Yes     Yes     Yes
+  Personalised recommendations      Yes     Yes     Yes
+  Multiple profiles                 Yes     Yes     Yes
+  HD streaming                      No      Yes     Yes
+  4K / Dolby Vision                 No      No      Yes
+
+  Note: In this demo build, subscription changes are instant and free.
+  Integrate a payment provider (e.g. Stripe) to add real billing.
+
+================================================================================
+  14. RUNNING LOCALLY
+================================================================================
+
+See LOCAL_SETUP.md in the project root for step-by-step instructions.
+
+Short version:
+  1. Install Node.js 22+ and pnpm
+  2. Copy .env.example to .env and fill in DATABASE_URL and SESSION_SECRET
+  3. pnpm install
+  4. pnpm --filter @workspace/db run push      (creates database tables)
+  5. Terminal 1: pnpm --filter @workspace/api-server run dev   (port 8080)
+  6. Terminal 2: PORT=3000 pnpm --filter @workspace/histream run dev
+  7. Open http://localhost:3000
+
+================================================================================
+  15. TROUBLESHOOTING
+================================================================================
+
+  Videos do not play
+  ------------------
+  The video URL is either missing or the file is not publicly accessible.
+  Go to Manage Videos (/manage) and paste a working direct MP4/HLS URL.
+  Use the external-link icon next to the field to test the URL in a new tab.
+
+  "No content found" on the home page
+  ------------------------------------
+  The database may be empty. Run the seed script or insert content manually.
+  See section 12.
+
+  Cannot log in
+  -------------
+  - Verify your email and password.
+  - Passwords are case-sensitive.
+  - If self-hosting, make sure the API server is running (port 8080).
+
+  Session lost on page reload
+  ---------------------------
+  The JWT token is stored in localStorage (key: histream_token).
+  If your browser clears site data on exit, you will be logged out.
+
+  Content that should be unlocked still shows as locked
+  ------------------------------------------------------
+  The subscription tier change may not have refreshed. Sign out and back
+  in, or hard-refresh the page (Ctrl+Shift+R).
+
+  API server crashes on startup
+  -----------------------------
+  - Check that DATABASE_URL is set and the PostgreSQL server is reachable.
+  - Make sure SESSION_SECRET is set.
+  - Ensure schema is up to date: pnpm --filter @workspace/db run push
+
+  Vite / frontend does not start locally
+  ---------------------------------------
+  Make sure you pass PORT when running locally, e.g.:
+    PORT=3000 pnpm --filter @workspace/histream run dev
+
+================================================================================
+  END OF MANUAL
+================================================================================

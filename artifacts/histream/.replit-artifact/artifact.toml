@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "HiStream"
+version = "1.0.0"
+id = "artifacts/histream"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18628
+
+[services.development]
+run = "pnpm --filter @workspace/histream run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/histream", "run", "build" ]
+publicDir = "artifacts/histream/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18628"
+BASE_PATH = "/"
